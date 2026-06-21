@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager", "TaskManager\TaskManager.csproj", "{BDE91215-F92F-43F2-9595-4FC9DBF5DEE3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.Domain", "TaskManager.Domain\TaskManager.Domain.csproj", "{5122C426-8709-4E26-82AC-61B998F6815C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.Application", "TaskManager.Application\TaskManager.Application.csproj", "{770B45E5-B605-45DD-B156-38C2E0C2EFAE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BDE91215-F92F-43F2-9595-4FC9DBF5DEE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BDE91215-F92F-43F2-9595-4FC9DBF5DEE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BDE91215-F92F-43F2-9595-4FC9DBF5DEE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BDE91215-F92F-43F2-9595-4FC9DBF5DEE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5122C426-8709-4E26-82AC-61B998F6815C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5122C426-8709-4E26-82AC-61B998F6815C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5122C426-8709-4E26-82AC-61B998F6815C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5122C426-8709-4E26-82AC-61B998F6815C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{770B45E5-B605-45DD-B156-38C2E0C2EFAE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{770B45E5-B605-45DD-B156-38C2E0C2EFAE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{770B45E5-B605-45DD-B156-38C2E0C2EFAE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{770B45E5-B605-45DD-B156-38C2E0C2EFAE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
