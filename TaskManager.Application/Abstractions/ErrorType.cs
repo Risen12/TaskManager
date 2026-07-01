@@ -3,5 +3,6 @@
 public enum TaskErrorType
 {
     DuplicateName,
-    TaskNotFound
+    TaskNotFound,
+    TaskAlreadyAdded
 }

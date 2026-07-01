@@ -19,7 +19,7 @@ public class Program
         
         app.MapGet("/api/tasks", (TaskService tasks) => tasks.GetTasks());
 
-        app.MapGet("api/tasks/{id:guid}", (Guid id, TaskService tasks) =>
+        app.MapGet("/api/tasks/{id:guid}", (Guid id, TaskService tasks) =>
         {
             var task = tasks.GetById(id);
 
@@ -59,13 +59,6 @@ public class Program
 
         app.MapPut("/api/tasks/{id:guid}", (Guid id, UpdateTaskRequest request, TaskService tasks) =>
         {
-            var task = tasks.GetById(id);
-
-            if (task is null)
-            {
-                return Results.NotFound();
-            }
-
             var result = tasks.Update(new UpdateTaskCommand(
                 id,
                 request.Name,
@@ -85,12 +78,12 @@ public class Program
                 return  Results.BadRequest(result.Error);
             }
 
-            return Results.Ok(task);
+            return Results.Ok(result.Task);
         });
 
-        app.MapDelete("/api/tasks/{id:guid}", (Guid id) =>
+        app.MapDelete("/api/tasks/{id:guid}", (Guid id, TaskService tasks) =>
         {
-            var result = store.Delete(id);
+            var result = tasks.Delete(id);
 
             if (result == false)
             {

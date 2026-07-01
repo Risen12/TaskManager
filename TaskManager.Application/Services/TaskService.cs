@@ -20,7 +20,7 @@ public class TaskService
     public CreateTaskResult Create(CreateTaskCommand command)
     {
         if (_taskRepository.ExistsByName(command.Name))
-            return new CreateTaskResult { Error = "This task name already exists!"};
+            return new CreateTaskResult { Error = "This task name already exists!", ErrorType =  TaskErrorType.TaskAlreadyAdded };
 
         var task = new PlannerTask(
             command.Name,
@@ -30,7 +30,10 @@ public class TaskService
             command.Description
         );
 
-        return new CreateTaskResult { Task = task };
+        if (_taskRepository.Add(task) == false)
+            return new CreateTaskResult { Error = "Task already exists!" , ErrorType = TaskErrorType.TaskAlreadyAdded};
+
+    return new CreateTaskResult { Task = task };
     }
 
     public UpdateTaskResult Update(UpdateTaskCommand command)
@@ -38,10 +41,10 @@ public class TaskService
         var task = _taskRepository.GetById(command.Id);
 
         if (task == null)
-            return new UpdateTaskResult { Error = "Task not found" };
+            return new UpdateTaskResult { Error = "Task not found", ErrorType = TaskErrorType.TaskNotFound};
 
-        if (_taskRepository.ExistsByName(task.Name, task.Id))
-            return new UpdateTaskResult { Error = "This task name already exists!"};
+        if (_taskRepository.ExistsByName(command.Name, task.Id))
+            return new UpdateTaskResult { Error = "This task name already exists!", ErrorType = TaskErrorType.TaskAlreadyAdded };
         
         task.Update(
             command.Name,

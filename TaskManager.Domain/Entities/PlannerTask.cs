@@ -25,6 +25,14 @@ public class PlannerTask
         ValidateData();
     }
 
+    public static PlannerTask CreateFromDatabase(Guid id, string name, DateTime startDate, DateTime endDate, MyTaskStatus status, string description, DateTime lastUpdateTime)
+    {
+        PlannerTask task = new PlannerTask(name, startDate, endDate, status, description);
+        task._id = id;
+        task._lastUpdateTime =  lastUpdateTime;
+        return task;
+    }
+
     public string Name => _name;
     public string Description => _description;
     public DateTime StartDate => _startDate;
